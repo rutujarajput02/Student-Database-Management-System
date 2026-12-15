@@ -1,0 +1,107 @@
+
+-- STUDENT DATABASE MANAGEMENT SYSTEM
+-- Created using SQLite
+
+-- 1. CREATE TABLES
+
+CREATE TABLE Students (
+    student_id INTEGER PRIMARY KEY,
+    student_name VARCHAR(50) NOT NULL,
+    age INTEGER,
+    location VARCHAR(50)
+);
+
+CREATE TABLE Courses (
+    course_id INTEGER PRIMARY KEY,
+    course_name VARCHAR(50),
+    duration INTEGER
+);
+
+CREATE TABLE Marks (
+    marks_id INTEGER PRIMARY KEY,
+    student_id INTEGER,
+    subject VARCHAR(50),
+    marks INTEGER,
+    FOREIGN KEY (student_id) REFERENCES Students(student_id)
+);
+
+CREATE TABLE Enrollment (
+    enrollment_id INTEGER PRIMARY KEY,
+    student_id INTEGER,
+    course_id INTEGER,
+    FOREIGN KEY (student_id) REFERENCES Students(student_id),
+    FOREIGN KEY (course_id) REFERENCES Courses(course_id)
+);
+
+-- 2. INSERT STUDENT DATA
+
+INSERT INTO Students VALUES
+(1, 'Aarya', 19, 'Nashik'),
+(2, 'Diya', 20, 'Pune'),
+(3, 'Myra', 19, 'Mumbai'),
+(4, 'Sana', 21, 'Nashik'),
+(5, 'Kiara', 20, 'Pune');
+
+-- 3. INSERT COURSE DATA
+
+INSERT INTO Courses VALUES
+(101, 'Artificial Intelligence', 6),
+(102, 'Data Science', 6),
+(103, 'Web Development', 4),
+(104, 'Python Programming', 3);
+
+-- 4. INSERT MARKS DATA
+
+INSERT INTO Marks VALUES
+(1, 1, 'SQL', 85),
+(2, 2, 'SQL', 90),
+(3, 3, 'SQL', 75),
+(4, 4, 'SQL', 65),
+(5, 5, 'SQL', 95);
+
+-- 5. INSERT ENROLLMENT DATA
+
+INSERT INTO Enrollment VALUES
+(1, 1, 101),
+(2, 2, 102),
+(3, 3, 103),
+(4, 4, 104),
+(5, 5, 101);
+
+-- 6. DISPLAY ALL STUDENTS
+
+SELECT * FROM Students;
+
+-- 7. INNER JOIN STUDENTS AND COURSES
+
+SELECT
+    Students.student_id,
+    Students.student_name,
+    Courses.course_name,
+    Courses.duration
+FROM Students
+INNER JOIN Enrollment
+ON Students.student_id = Enrollment.student_id
+INNER JOIN Courses
+ON Enrollment.course_id = Courses.course_id;
+
+-- 8. ORDER BY MARKS
+
+SELECT
+    Students.student_name,
+    Marks.subject,
+    Marks.marks
+FROM Students
+INNER JOIN Marks
+ON Students.student_id = Marks.student_id
+ORDER BY Marks.marks DESC;
+
+-- 9. AGGREGATE FUNCTIONS
+
+SELECT
+    COUNT(*) AS Total_Students,
+    SUM(marks) AS Total_Marks,
+    ROUND(AVG(marks), 2) AS Average_Marks,
+    MAX(marks) AS Highest_Marks,
+    MIN(marks) AS Lowest_Marks
+FROM Marks;
